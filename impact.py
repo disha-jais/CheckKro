@@ -1,5 +1,5 @@
 import pandas as pd
-from checks import tokens_of, date_columns, DATE_PAIRS
+from checks import tokens_of, date_columns, DATE_PAIRS, unusual_values
 
 MONEY_WORDS = {"amount", "price", "total", "revenue", "cost", "fee", "sales"}
 
@@ -27,15 +27,16 @@ def impact(df, f):
         return (f"{f.pct}% of rows have no usable '{col}', so any analysis by '{col}' "
                 f"covers only {100 - f.pct:.1f}% of the data.")
 
-    if c in ("impossible_values", "extreme_outliers"):
+    if c in ("impossible_values", "extreme_outliers", "possible_negative_values", "expected_negatives"):
         s = df[col]
         toks = tokens_of(col)
-        if c == "impossible_values":
+        if c in ("possible_negative_values", "expected_negatives"):
+            bad = s < 0
+        elif c == "impossible_values":
             bad = (s < 0) | ((s > 120) if "age" in toks else False)
         else:
-            q1, q3 = s.quantile(0.25), s.quantile(0.75)
-            iqr = q3 - q1
-            bad = (s < q1 - 5 * iqr) | (s > q3 + 5 * iqr)
+            found = unusual_values(s)
+            bad = found["mask"] if found else pd.Series(False, index=s.index)
         if bad.sum() == 0 or (~bad).sum() == 0:
             return None
         with_bad, without = s.mean(), s[~bad].mean()

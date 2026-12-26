@@ -69,7 +69,7 @@ def inject(base, kind, seed):
     if kind == "negative_amount":
         idx = pick(0.01)
         df.loc[idx, "order_amount"] = -df.loc[idx, "order_amount"].abs()
-        return df, "impossible_values", "order_amount", len(idx)
+        return df, "possible_negative_values", "order_amount", len(idx)
 
     if kind == "impossible_age":
         idx = pick(0.01)
