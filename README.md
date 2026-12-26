@@ -6,7 +6,7 @@
 
 Get a trust score out of 100, understand what is wrong, see how issues affect your numbers, and clean your data safely — without silently changing your original file.
 
-🚀 **Live Demo:** https://checkkro.streamlit.app/  
+🚀 **Live Demo:** https://checkkro.streamlit.app/ *(it sleeps when idle. If you see a "wake up" button, click it and wait about 30 seconds.)*  
 💻 **GitHub Repository:** https://github.com/disha-jais/CheckKro
 
 ---
