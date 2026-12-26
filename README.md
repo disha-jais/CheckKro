@@ -1,32 +1,35 @@
+<div align="center">
+
 # CheckKro
 
-**Know if your data is safe to analyze.**
+### Upload a CSV. Know in seconds if you can trust it.
 
-CheckKro checks any CSV file the way an analyst would on first opening it, and answers one question: can I trust this data? It gives a trust score out of 100, a verdict in plain words, and what each problem does to your numbers.
+CheckKro opens your data the way an analyst would and gives you a **trust score out of 100**, a verdict in plain words, and what each problem does to your numbers.
 
-**Live demo:** https://checkkro.streamlit.app/ *(it sleeps when idle. If you see a "wake up" button, click it and wait about 30 seconds.)*
+![Python](https://img.shields.io/badge/Python-pandas%20%7C%20Streamlit-3776AB?style=flat-square)
+![Tests](https://img.shields.io/badge/tests-99%20passing-2ea44f?style=flat-square)
+![Planted errors](https://img.shields.io/badge/planted%20errors-51%20of%2051%20caught-2ea44f?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
 
-**Code:** https://github.com/disha-jais/CheckKro
+**[▶ Try the live demo](https://checkkro.streamlit.app/)** · click "Try with a sample messy file"
+<br><sub>The demo sleeps when idle. If you see a "wake up" button, click it and wait about 30 seconds.</sub>
 
-## Screenshots
+<br>
 
-<p>
-  <img src="shot-light.png" alt="CheckKro in light mode" width="49%">
-  <img src="shot-dark.png" alt="CheckKro in dark mode" width="49%">
-</p>
+<img src="demo.gif" width="720" alt="CheckKro: trust score and verdict, light and dark mode, and the charts tab">
 
-<img src="shot-charts.png" alt="The Charts tab" width="80%">
+</div>
 
-## What it does
+---
 
-1. **Checks the file** for the problems analysts look for first. There are 22 kinds of finding, including missing and hidden-missing values, repeated IDs, duplicate rows, formatting mistakes, impossible values, unusual values, date errors, suspicious rates and negative amounts.
-2. **Gives a verdict in plain words.** A trust score with a colored bar (green, amber or red) and a verdict card such as "1 issue needs your attention: Vehicle Images has placeholder values in 100% of rows".
-3. **Explains the impact on your numbers.** Not just "150 duplicate rows", but "total amount is overstated by 3.9%".
-4. **Lets you review before cleaning.** The Clean tab lists every fix with an example, you tick the ones you want, and nothing changes until you click Apply. Duplicate rows can be reviewed one by one before they are deleted. You get the result, a change log and downloads. Your original file is never modified.
-5. **Draws quick charts.** Eleven types: bar, stacked bar, line, area, pie, donut, scatter, histogram, box plot, correlation heatmap and a missing-values chart, on the original or the cleaned data.
-6. **Explains upload problems.** An empty file, a file with no rows, or an Excel file saved as .csv gets a clear message and a way to fix it. Semicolon-separated, tab-separated and differently encoded files are read automatically, with a note.
+## Key features
 
-It reads .csv, .tsv and .txt files, and works on desktop and phone, in light or dark mode (a button in the top right corner switches them).
+- **Trust score and plain verdict.** A score out of 100, a colored bar, and "safe to analyze", "use with caution" or "do not use until fixed".
+- **22 kinds of finding.** Missing and hidden-missing values, repeated IDs, duplicate rows, formatting mistakes, impossible and unusual values, date errors, suspicious rates and negative amounts.
+- **Impact on your numbers.** Not just "150 duplicate rows", but "total amount is overstated by 3.9%".
+- **Safe cleaning.** See every fix with an example, tick what you want, review duplicates, then apply. Your original file is never changed, and every change is logged.
+- **11 chart types** on the original or the cleaned data.
+- **Clear upload messages** for empty files, Excel saved as .csv, and other separators or encodings. Reads .csv, .tsv and .txt, on desktop and phone, in light or dark mode.
 
 ## What makes it different
 
@@ -35,6 +38,44 @@ It reads .csv, .tsv and .txt files, and works on desktop and phone, in light or 
 - **Impact, not just detection.** Each finding says what it does to your results.
 - **No silent changes.** The cleaner never guesses. It shows its plan first and logs every change.
 - **Rule-based, not AI.** The checks are plain Python, so every result is repeatable and can be explained.
+
+## Tech stack
+
+| Part | Tools |
+|---|---|
+| Language | Python |
+| Data | pandas, NumPy |
+| Charts | Altair |
+| App | Streamlit 1.45.1 (pinned, so the look matches what was tested) |
+| Checks | Plain Python rules, not AI, so every result is repeatable and explainable |
+| Tests | A 99-check self-test, including running the real app |
+
+## Run it
+
+```bash
+git clone https://github.com/disha-jais/CheckKro.git
+cd CheckKro
+python -m venv venv
+source venv/bin/activate        # on Windows: venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+The app opens in your browser. Click **Try with a sample messy file** to see it work without uploading anything.
+
+Run the tests:
+
+```bash
+python test_checkkro.py
+```
+
+## How well does it work?
+
+**Planted-error test.** I planted 17 kinds of known error, one at a time, in 3 datasets of different sizes (51 tests). CheckKro caught 51 of 51, with no serious false alarms on the clean datasets. I wrote these errors myself on synthetic data, so this shows each check does what it was built to do, not how it performs on every real file.
+
+**Real-file test.** I then ran it on a real dataset of 103,024 ride bookings. The first version scored it 0 out of 100 with 9 high-severity alarms, and most of them were wrong: ratings and payment methods are blank for cancelled rides by design, customers legitimately book more than once, and a natural long tail was flagged as outliers. I fixed each of these, and the file now scores 84 with one high-severity finding, a column full of Excel `#NAME?` errors, which is a real problem.
+
+**Automated tests.** `test_checkkro.py` runs 99 checks: the planted errors, clean and messy files, the context rules, cleaning and downloads, every chart type, odd files, upload problems, a real file and the app itself. Run it with `python test_checkkro.py`.
 
 ## How the trust score works
 
@@ -53,13 +94,23 @@ Because of rules 5 and 6, the number and the verdict can never disagree.
 
 The "Score explained" tab in the app shows these numbers for the file you upload.
 
-## How well does it work?
+## Roadmap
 
-**Planted-error test.** I planted 17 kinds of known error, one at a time, in 3 datasets of different sizes (51 tests). CheckKro caught 51 of 51, with no serious false alarms on the clean datasets. I wrote these errors myself on synthetic data, so this shows each check does what it was built to do, not how it performs on every real file.
+**Built**
+- [x] 22 checks, trust score, impact sentences
+- [x] Safe cleaner with plan, duplicate review and change log
+- [x] 11 chart types, light and dark mode, phone layout
+- [x] 99-check test suite and live demo
 
-**Real-file test.** I then ran it on a real dataset of 103,024 ride bookings. The first version scored it 0 out of 100 with 9 high-severity alarms, and most of them were wrong: ratings and payment methods are blank for cancelled rides by design, customers legitimately book more than once, and a natural long tail was flagged as outliers. I fixed each of these, and the file now scores 84 with one high-severity finding, a column full of Excel `#NAME?` errors, which is a real problem.
+**Next**
+- [ ] A downloadable sample CSV that keeps its placeholders after upload
+- [ ] Open the rows behind any finding
+- [ ] Loading indicators and friendlier empty states
 
-**Automated tests.** `test_checkkro.py` runs more than 90 checks: the planted errors, clean and messy files, the context rules, cleaning and downloads, every chart type, odd files, upload problems, a real file and the app itself. Run it with `python test_checkkro.py`.
+**Later (ideas, not planned yet)**
+- [ ] Excel upload and automatic separator choice
+- [ ] A "Methodology" tab and settings for thresholds
+- [ ] Compare two files, and export charts as images
 
 ## Known limits
 
@@ -70,21 +121,6 @@ The "Score explained" tab in the app shows these numbers for the file you upload
 - Pandas turns text like `N/A`, `NA`, `null` and `None` into real blanks while reading a file, so those appear as plain missing values. Placeholders such as `-`, `?` and `#NAME?` stay as text and are judged by context.
 - It reads text files only (.csv, .tsv, .txt). Excel files must be saved as CSV first.
 - On the public demo, your file is processed in memory for your session and is not saved by the app. Still, do not upload confidential data to it. You can run CheckKro on your own computer instead.
-
-## Installation
-
-    git clone https://github.com/disha-jais/CheckKro.git
-    cd CheckKro
-    python -m venv venv
-    source venv/bin/activate        # on Windows: venv\Scripts\activate
-    pip install -r requirements.txt
-    streamlit run app.py
-
-The app opens in your browser. Click "Try with a sample messy file" to see it work without uploading anything. Streamlit is pinned to version 1.45.1 so the look matches what was tested.
-
-To run the tests:
-
-    python test_checkkro.py
 
 ## Project files
 
@@ -100,10 +136,8 @@ To run the tests:
 - `test_checkkro.py` is the automated test suite.
 - `BuildIt.ipynb` is the notebook the project was built in, step by step.
 
-## Built with
-
-Python, pandas, NumPy, Streamlit and Altair.
-
 ## Author
 
-Disha Jaiswal, data analyst.
+Disha Jaiswal, data analyst. [LinkedIn](https://www.linkedin.com/in/disha-jais/) · [GitHub](https://github.com/disha-jais)
+
+[MIT license](LICENSE)
