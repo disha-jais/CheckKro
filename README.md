@@ -24,12 +24,12 @@ CheckKro opens your data the way an analyst would and gives you a **trust score 
 
 ## ✨ Key features
 
-🎯 **Trust score and plain verdict.** A score out of 100, a colored bar, and "safe to analyze", "use with caution" or "do not use until fixed".
-🔎 **22 kinds of finding.** Missing and hidden-missing values, repeated IDs, duplicate rows, formatting mistakes, impossible and unusual values, date errors, suspicious rates and negative amounts.
-📉 **Impact on your numbers.** Not just "150 duplicate rows", but "total amount is overstated by 3.9%".
-🧹 **Safe cleaning.** See every fix with an example, tick what you want, review duplicates, then apply. Your original file is never changed, and every change is logged.
-📊 **11 chart types** on the original or the cleaned data.
-📂 **Clear upload messages** for empty files, Excel saved as .csv, and other separators or encodings. Reads .csv, .tsv and .txt, on desktop and phone, in light or dark mode.
+- 🎯 **Trust score and plain verdict.** A score out of 100, a colored bar, and "safe to analyze", "use with caution" or "do not use until fixed".
+- 🔎 **22 kinds of finding.** Missing and hidden-missing values, repeated IDs, duplicate rows, formatting mistakes, impossible and unusual values, date errors, suspicious rates and negative amounts.
+- 📉 **Impact on your numbers.** Not just "150 duplicate rows", but "total amount is overstated by 3.9%".
+- 🧹 **Safe cleaning.** See every fix with an example, tick what you want, review duplicates, then apply. Your original file is never changed, and every change is logged.
+- 📊 **11 chart types** on the original or the cleaned data.
+- 📂 **Clear upload messages** for empty files, Excel saved as .csv, and other separators or encodings. Reads .csv, .tsv and .txt, on desktop and phone, in light or dark mode.
 
 ## 💡 What makes it different
 
@@ -141,4 +141,3 @@ The "Score explained" tab in the app shows these numbers for the file you upload
 Disha Jaiswal, data analyst. [LinkedIn](https://www.linkedin.com/in/disha-jais/) · [GitHub](https://github.com/disha-jais)
 
 [MIT license](LICENSE)
-
