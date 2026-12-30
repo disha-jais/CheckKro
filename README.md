@@ -22,16 +22,16 @@ CheckKro opens your data the way an analyst would and gives you a **trust score 
 
 ---
 
-## Key features
+## ✨ Key features
 
-- **Trust score and plain verdict.** A score out of 100, a colored bar, and "safe to analyze", "use with caution" or "do not use until fixed".
-- **22 kinds of finding.** Missing and hidden-missing values, repeated IDs, duplicate rows, formatting mistakes, impossible and unusual values, date errors, suspicious rates and negative amounts.
-- **Impact on your numbers.** Not just "150 duplicate rows", but "total amount is overstated by 3.9%".
-- **Safe cleaning.** See every fix with an example, tick what you want, review duplicates, then apply. Your original file is never changed, and every change is logged.
-- **11 chart types** on the original or the cleaned data.
-- **Clear upload messages** for empty files, Excel saved as .csv, and other separators or encodings. Reads .csv, .tsv and .txt, on desktop and phone, in light or dark mode.
+- 🎯 **Trust score and plain verdict.** A score out of 100, a colored bar, and "safe to analyze", "use with caution" or "do not use until fixed".
+- 🔎 **22 kinds of finding.** Missing and hidden-missing values, repeated IDs, duplicate rows, formatting mistakes, impossible and unusual values, date errors, suspicious rates and negative amounts.
+- 📉 **Impact on your numbers.** Not just "150 duplicate rows", but "total amount is overstated by 3.9%".
+- 🧹 **Safe cleaning.** See every fix with an example, tick what you want, review duplicates, then apply. Your original file is never changed, and every change is logged.
+- 📊 **11 chart types** on the original or the cleaned data.
+- 📂 **Clear upload messages** for empty files, Excel saved as .csv, and other separators or encodings. Reads .csv, .tsv and .txt, on desktop and phone, in light or dark mode.
 
-## What makes it different
+## 💡 What makes it different
 
 - **It judges by context, not by a fixed list.** A blank rating on a cancelled ride is by design, not an error. A negative amount next to a "Refund" label is expected. "unknown" in a gender column may be a real answer, but "-" in a column of numbers cannot be. A long tail in order values is natural, not a mistake.
 - **Possible issues are labelled as possible.** Unusual values and unexplained negatives are reported as things to look at, never as confirmed errors.
@@ -39,7 +39,7 @@ CheckKro opens your data the way an analyst would and gives you a **trust score 
 - **No silent changes.** The cleaner never guesses. It shows its plan first and logs every change.
 - **Rule-based, not AI.** The checks are plain Python, so every result is repeatable and can be explained.
 
-## Tech stack
+## 🧰 Tech stack
 
 | Part | Tools |
 |---|---|
@@ -50,7 +50,7 @@ CheckKro opens your data the way an analyst would and gives you a **trust score 
 | Checks | Plain Python rules, not AI, so every result is repeatable and explainable |
 | Tests | A 99-check self-test, including running the real app |
 
-## Run it
+## 🚀 Run it
 
 ```bash
 git clone https://github.com/disha-jais/CheckKro.git
@@ -69,7 +69,7 @@ Run the tests:
 python test_checkkro.py
 ```
 
-## How well does it work?
+## ✅ How well does it work?
 
 **Planted-error test.** I planted 17 kinds of known error, one at a time, in 3 datasets of different sizes (51 tests). CheckKro caught 51 of 51, with no serious false alarms on the clean datasets. I wrote these errors myself on synthetic data, so this shows each check does what it was built to do, not how it performs on every real file.
 
@@ -77,7 +77,7 @@ python test_checkkro.py
 
 **Automated tests.** `test_checkkro.py` runs 99 checks: the planted errors, clean and messy files, the context rules, cleaning and downloads, every chart type, odd files, upload problems, a real file and the app itself. Run it with `python test_checkkro.py`.
 
-## How the trust score works
+## 🧮 How the trust score works
 
 The score is a simple, transparent rule, not a statistical probability.
 
@@ -94,25 +94,25 @@ Because of rules 5 and 6, the number and the verdict can never disagree.
 
 The "Score explained" tab in the app shows these numbers for the file you upload.
 
-## Roadmap
+## 🗺️ Roadmap
 
-**Built**
+**✅ Built**
 - [x] 22 checks, trust score, impact sentences
 - [x] Safe cleaner with plan, duplicate review and change log
 - [x] 11 chart types, light and dark mode, phone layout
 - [x] 99-check test suite and live demo
 
-**Next**
+**⏭️ Next**
 - [ ] A downloadable sample CSV that keeps its placeholders after upload
 - [ ] Open the rows behind any finding
 - [ ] Loading indicators and friendlier empty states
 
-**Later (ideas, not planned yet)**
+**🔭 Later (ideas, not planned yet)**
 - [ ] Excel upload and automatic separator choice
 - [ ] A "Methodology" tab and settings for thresholds
 - [ ] Compare two files, and export charts as images
 
-## Known limits
+## ⚠️ Known limits
 
 - The score is a heuristic with fixed penalties. It does not measure how severe a problem is beyond its category and size.
 - Some checks use column names to decide what a column means (for example "amount", "age" or "refund"), so they work best with English column names.
@@ -122,7 +122,7 @@ The "Score explained" tab in the app shows these numbers for the file you upload
 - It reads text files only (.csv, .tsv, .txt). Excel files must be saved as CSV first.
 - On the public demo, your file is processed in memory for your session and is not saved by the app. Still, do not upload confidential data to it. You can run CheckKro on your own computer instead.
 
-## Project files
+## 📁 Project files
 
 - `app.py` is the Streamlit app: the dashboard, tabs, light and dark mode.
 - `loader.py` reads an uploaded file and explains clearly when it cannot be used.
@@ -136,8 +136,9 @@ The "Score explained" tab in the app shows these numbers for the file you upload
 - `test_checkkro.py` is the automated test suite.
 - `BuildIt.ipynb` is the notebook the project was built in, step by step.
 
-## Author
+## 👩‍💻 Author
 
 Disha Jaiswal, data analyst. [LinkedIn](https://www.linkedin.com/in/disha-jais/) · [GitHub](https://github.com/disha-jais)
 
 [MIT license](LICENSE)
+
